@@ -1,0 +1,85 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    text-align: center;
+}
+
+#pokedex {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.pokemon-kort {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-transform: capitalize;
+}
+
+.pokemon-kort img {
+    width: 100px;
+}
+
+.pokemon-kort .id {
+    color: #666;
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+.pokemon-kort h3 {
+    margin: 5px 0;
+    text-transform: capitalize;
+}
+
+/* Bakgrunnen (mørk gjennomsiktig) */
+/* Bakgrunnen */
+.modal {
+    display: none; /* Endres til 'flex' i JS */
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    
+    /* Dette sentrerer innholdet perfekt: */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Selve boksen */
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    width: 90%; /* Bruk 90% av skjermbredden på mobil */
+    max-width: 450px; /* Men ikke bredere enn 450px på PC */
+    max-height: 85vh; /* Ikke la boksen bli høyere enn 85% av skjermen */
+    overflow-y: auto; /* Legger til scrollbar HVIS innholdet er for langt */
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Lukkeknappen (X) */
+.close-button {
+    position: absolute;
+    right: 15px;
+    top: 5px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Gjør kortene klikkbare (viktig!) */
+.pokemon-kort {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.pokemon-kort:hover {
+    transform: scale(1.05);
+}
